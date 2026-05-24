@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R4N SH1T — Elite Gaming Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4AF37;
+    --gold-light: #F5D76E;
+    --gold-dark: #A8861A;
+    --silver: #C0C0C0;
+    --silver-light: #E8E8E8;
+    --silver-dark: #888888;
+    --black: #050505;
+    --black-mid: #0A0A0A;
+    --black-card: #0D0D0D;
+    --black-border: #1A1A1A;
+    --accent-red: #8B0000;
+    --chat-msg-bg: #111111;
+    --chat-user-gold: rgba(212,175,55,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--silver-light);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── ANIMATED BACKGROUND ── */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .bg-canvas::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 50% at 30% 30%, rgba(212,175,55,0.05) 0%, transparent 60%);
+    animation: bgPulse 10s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgPulse {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+  }
+
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(212,175,55,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: gridMove 30s linear infinite;
+  }
+
+  @keyframes gridMove {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(80px); }
+  }
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatParticle linear infinite;
+  }
+
+  @keyframes floatParticle {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    height: 75px;
+    background: rgba(5,5,5,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212,175,55,0.15);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .logo-emblem {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logo-emblem svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 6px var(--gold));
+  }
+
+  .logo-text {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--silver));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 45px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--silver-dark);
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--gold-light); }
+  .nav-links a.active::after { width: 100%; }
+
+  .btn-login {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    padding: 10px 32px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.4s;
+    text-transform: uppercase;
+  }
+
+  .btn-login:hover {
+    background: var(--gold);
+    color: var(--black);
+    box-shadow: 0 0 15px rgba(212,175,55,0.4);
+  }
+
+  /* ========== HOME PAGE ========== */
+  .home-page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+  }
+
+  .hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 48px;
+    overflow: hidden;
+  }
+
+  .hero-backdrop {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(212,175,55,0.06) 0%, transparent 60%);
+  }
+
+  .hero-geometric {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 900px;
+    height: 90%;
+    max-height: 900px;
+    pointer-events: none;
+  }
+
+  .hero-geometric svg {
+    width: 100%;
+    height: 100%;
+    animation: rotateGeometric 40s linear infinite;
+    opacity: 0.06;
+  }
+
+  @keyframes rotateGeometric {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 8px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    padding: 8px 24px;
+    border: 1px solid rgba(212,175,55,0.3);
+    background: rgba(212,175,55,0.03);
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(70px, 12vw, 160px);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: 6px;
+    margin-bottom: 30px;
+  }
+
+  .hero-title .gold-text {
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-light) 30%, var(--gold) 60%, var(--gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: shimmerGold 5s linear infinite;
+    display: block;
+  }
+
+  @keyframes shimmerGold {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .hero-title .silver-text {
+    display: block;
+    font-size: 0.45em;
+    background: linear-gradient(180deg, var(--silver-light), var(--silver));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 12px;
+  }
+
+  .hero-divider {
+    width: 180px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+    margin: 30px auto;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    letter-spacing: 5px;
+    color: var(--silver-dark);
+    text-transform: uppercase;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    margin-top: 50px;
+  }
+
+  .btn-gold {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    padding: 16px 48px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+    border: none;
+    color: var(--black);
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.4s;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  }
+
+  .btn-gold:hover {
+    letter-spacing: 8px;
+    box-shadow: 0 0 25px rgba(212,175,55,0.5);
+  }
+
+  .btn-outline {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    padding: 16px 48px;
+    background: transparent;
+    border: 1px solid rgba(212,175,55,0.5);
+    color: var(--gold);
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.4s;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+    letter-spacing: 8px;
+  }
+
+  /* R4N SH1T STORE SECTION */
+  .store-section {
+    padding: 100px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .section-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 10px;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  .section-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: var(--silver-light);
+  }
+
+  .section-header h2 span {
+    color: var(--gold);
+  }
+
+  .store-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+
+  .store-item {
+    background: rgba(10,10,10,0.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(212,175,55,0.1);
+    padding: 45px 30px;
+    text-align: center;
+    transition: all 0.4s;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    cursor: pointer;
+  }
+
+  .store-item:hover {
+    border-color: rgba(212,175,55,0.4);
+    transform: translateY(-8px);
+    background: rgba(20,20,20,0.8);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  .store-icon {
+    font-size: 52px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .store-item h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 15px;
+  }
+
+  .store-item p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--silver-dark);
+  }
+
+  .store-price {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(212,175,55,0.15);
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .quote-section {
+    text-align: center;
+    padding: 80px 48px;
+    background: linear-gradient(180deg, transparent, rgba(212,175,55,0.02), transparent);
+  }
+
+  .quote-section blockquote {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--silver);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  .quote-author {
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 8px;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+  }
+
+  footer {
+    border-top: 1px solid rgba(212,175,55,0.1);
+    padding: 50px 48px;
+    text-align: center;
+  }
+
+  .footer-copyright {
+    font-size: 9px;
+    letter-spacing: 5px;
+    color: var(--silver-dark);
+    text-transform: uppercase;
+  }
+
+  /* ========== SERVERS PAGE ========== */
+  .servers-page {
+    position: relative;
+    z-index: 1;
+    padding: 120px 60px 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: none;
+  }
+
+  .servers-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .servers-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 10px;
+    color: var(--gold-dark);
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  .servers-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: 6px;
+  }
+
+  .servers-title .gold { color: var(--gold); }
+  .servers-title .silver { color: var(--silver); }
+
+  .servers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+  }
+
+  .server-card {
+    position: relative;
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .server-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212,175,55,0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  .server-card-image {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #0a0a0a;
+  }
+
+  .server-card-bg-img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .server-image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .server-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-family: 'Cinzel', serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    z-index: 2;
+    border-radius: 2px;
+  }
+
+  .badge-available {
+    background: rgba(212,175,55,0.2);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+  }
+
+  .badge-pending {
+    background: rgba(192,192,192,0.15);
+    border: 1px solid var(--silver-dark);
+    color: var(--silver-dark);
+  }
+
+  .badge-new {
+    background: rgba(139,0,0,0.3);
+    border: 1px solid #cc0000;
+    color: #ff6666;
+  }
+
+  .server-card-content {
+    padding: 20px;
+    background: var(--black-card);
+  }
+
+  .server-card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--silver-light);
+    margin-bottom: 6px;
+  }
+
+  .server-card-type {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+
+  .server-pricing {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(212,175,55,0.15);
+  }
+
+  .price-wrapper {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .price-currency {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--silver-dark);
+  }
+
+  .price-amount {
+    font-family: 'Cinzel', serif;
+    font-size: 26px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+
+  .price-period {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--silver-dark);
+  }
+
+  .price-old {
+    font-size: 11px;
+    color: var(--silver-dark);
+    text-decoration: line-through;
+    margin-left: 8px;
+  }
+
+  .server-buy-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    padding: 8px 20px;
+    background: transparent;
+    border: 1px solid rgba(212,175,55,0.5);
+    color: var(--gold);
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+
+  .server-buy-btn:hover {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+  }
+
+  /* ========== CHAT PAGE ========== */
+  .chat-page {
+    position: relative;
+    z-index: 1;
+    padding: 120px 60px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: none;
+  }
+
+  .chat-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .chat-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 10px;
+    color: var(--gold-dark);
+    display: block;
+    margin-bottom: 15px;
+  }
+
+  .chat-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, var(--silver-light), var(--gold-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .chat-container {
+    background: rgba(10,10,10,0.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .chat-messages {
+    height: 460px;
+    overflow-y: auto;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: var(--black-mid); }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--gold-dark); }
+
+  .message {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .message-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .message-author {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+  }
+
+  .message-time {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--silver-dark);
+  }
+
+  .message-bubble {
+    background: var(--chat-msg-bg);
+    border-left: 3px solid var(--gold);
+    padding: 12px 20px;
+    max-width: 80%;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--silver-light);
+    border-radius: 0 12px 12px 12px;
+  }
+
+  .message.own {
+    align-items: flex-end;
+  }
+
+  .message.own .message-bubble {
+    background: var(--chat-user-gold);
+    border-left-color: var(--gold-light);
+    border-radius: 12px 0 12px 12px;
+  }
+
+  .message.own .message-meta {
+    flex-direction: row-reverse;
+  }
+
+  .chat-input-area {
+    padding: 20px 28px;
+    background: rgba(5,5,5,0.9);
+    border-top: 1px solid rgba(212,175,55,0.2);
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .chat-input-group {
+    flex: 1;
+    display: flex;
+    gap: 14px;
+  }
+
+  .chat-input {
+    flex: 3;
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    padding: 14px 18px;
+    font-family: 'Rajdhani', monospace;
+    font-size: 14px;
+    color: var(--silver-light);
+    outline: none;
+  }
+
+  .chat-input:focus {
+    border-color: var(--gold-dark);
+  }
+
+  .name-input {
+    flex: 1;
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    padding: 14px 18px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    outline: none;
+  }
+
+  .chat-send {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    border: none;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    padding: 0 32px;
+    color: var(--black);
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+
+  .chat-clear {
+    background: transparent;
+    border: 1px solid rgba(139,0,0,0.5);
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    padding: 0 20px;
+    color: var(--silver-dark);
+    cursor: pointer;
+    border-radius: 2px;
+  }
+
+  .chat-clear:hover {
+    border-color: var(--accent-red);
+    color: #ff6666;
+  }
+
+  .cursor-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,55,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 50;
+    transform: translate(-50%, -50%);
+    transition: left 0.12s ease, top 0.12s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas">
+  <div class="bg-grid"></div>
+</div>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav>
+  <div class="nav-logo" id="homeLink">
+    <div class="logo-emblem">
+      <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="21,2 38,12 38,30 21,40 4,30 4,12" stroke="#D4AF37" stroke-width="1.5" fill="none"/>
+        <polygon points="21,8 33,15 33,27 21,34 9,27 9,15" stroke="#D4AF37" stroke-width="0.7" fill="rgba(212,175,55,0.08)"/>
+        <circle cx="21" cy="21" r="5" fill="#D4AF37"/>
+      </svg>
+    </div>
+    <span class="logo-text">R4N SH1T</span>
+  </div>
+  <ul class="nav-links">
+    <li><a id="navHome" class="active">HOME</a></li>
+    <li><a id="navServers">SERVERS</a></li>
+    <li><a id="navChat">COMMS</a></li>
+  </ul>
+  <button class="btn-login" id="vaultBtn">⚔ JOIN</button>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="homePage" class="home-page">
+  <div class="hero-section">
+    <div class="hero-backdrop"></div>
+    <div class="hero-geometric">
+      <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="400,40 760,200 760,600 400,760 40,600 40,200" stroke="#D4AF37" stroke-width="0.5" fill="none"/>
+        <polygon points="400,100 700,240 700,560 400,700 100,560 100,240" stroke="#D4AF37" stroke-width="0.3" fill="none"/>
+        <circle cx="400" cy="400" r="140" stroke="#D4AF37" stroke-width="0.3" fill="none"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">✦ SINCE 2024 ✦</div>
+      <h1 class="hero-title">
+        <span class="gold-text">R4N SH1T</span>
+        <span class="silver-text">ELITE PLATFORM</span>
+      </h1>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">Premium tools forged for the elite.<br>Undetected. Unmatched. Unstoppable.</p>
+      <div class="hero-buttons">
+        <button class="btn-gold" id="exploreBtn">EXPLORE SERVERS</button>
+        <button class="btn-outline" id="discordBtn">JOIN DISCORD</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- R4N SH1T STORE SECTION -->
+  <div class="store-section">
+    <div class="section-header">
+      <span class="section-sub">✦ R4N SH1T STORE ✦</span>
+      <h2>WHAT WE <span>OFFER</span></h2>
+    </div>
+    <div class="store-grid">
+      <div class="store-item" onclick="window.open('https://discord.gg/pwejVgYg3W', '_blank')">
+        <span class="store-icon">🛡️</span>
+        <h3>ANTI CHEAT</h3>
+        <p>Military-grade anti-cheat bypass. User-level protection. Stay invisible while dominating.</p>
+        <div class="store-price">PHP 5,000</div>
+      </div>
+      <div class="store-item" onclick="window.open('https://discord.gg/pwejVgYg3W', '_blank')">
+        <span class="store-icon">🌐</span>
+        <h3>WEBSITE</h3>
+        <p>Custom elite gaming websites. Full design, hosting, and maintenance. Premium templates available.</p>
+        <div class="store-price">PHP 3,000 - 15,000</div>
+      </div>
+      <div class="store-item" onclick="window.open('https://discord.gg/pwejVgYg3W', '_blank')">
+        <span class="store-icon">🎮</span>
+        <h3>CHEATS</h3>
+        <p>Premium undetected cheats for various games. Aimbot, ESP, radar, and more. Regular updates.</p>
+        <div class="store-price">PHP 1,000 - 3,000</div>
+      </div>
+      <div class="store-item" onclick="window.open('https://discord.gg/pwejVgYg3W', '_blank')">
+        <span class="store-icon">⚙️</span>
+        <h3>C++ IMGUI</h3>
+        <p>Custom internal/external cheat bases. DirectX hooks, overlay systems, and complete source codes.</p>
+        <div class="store-price">PHP 2,000 - 8,000</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-section">
+    <blockquote>"The difference between ordinary and extraordinary<br>is that little extra. We provide the extra."</blockquote>
+    <div class="quote-author">— R4N SH1T ELITE TEAM</div>
+  </div>
+
+  <footer>
+    <p class="footer-copyright">© 2025 R4N SH1T · ALL RIGHTS RESERVED · FOR EDUCATIONAL PURPOSES ONLY</p>
+  </footer>
+</div>
+
+<!-- SERVERS PAGE -->
+<div id="serversPage" class="servers-page">
+  <div class="servers-header">
+    <span class="servers-eyebrow">✦ SUPPORTED SERVERS ✦</span>
+    <h2 class="servers-title"><span class="silver">SELECT YOUR</span> <span class="gold">BATTLEFIELD</span></h2>
+  </div>
+  <div class="servers-grid">
+    <div class="server-card" onclick="window.open('https://discord.gg/pwejVgYg3W', '_blank')">
+      <div class="server-card-image">
+        <div class="server-card-bg-img" style="background-image: url('https://i.ibb.co/BHWMR08C/653383014-122098883043025706-6804323039392119108-n.jpg');"></div>
+        <div class="server-image-overlay"></div>
+        <span class="server-badge badge-available">● AVAILABLE</span>
+      </div>
+      <div class="server-card-content">
+        <h3 class="server-card-title">SUPREMO RAN EP7</h3>
+        <span class="server-card-type">◆ EXTERNAL MODULE</span>
+        <div class="server-pricing">
+          <div class="price-wrapper">
+            <span class="price-currency">PHP</span>
+            <span class="price-amount">1000</span>
+            <span class="price-period">/ month</span>
+          </div>
+          <button class="server-buy-btn" onclick="event.stopPropagation(); window.open('https://discord.gg/pwejVgYg3W', '_blank')">GET</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="server-card" onclick="window.open('https://discord.gg/pwejVgYg3W', '_blank')">
+      <div class="server-card-image">
+        <div class="server-card-bg-img" style="background-image: url('https://i.ibb.co/ch2sbVwY/524920276-1310755137717120-2847095570485732408-n.jpg');"></div>
+        <div class="server-image-overlay"></div>
+        <span class="server-badge badge-available">● AVAILABLE</span>
+      </div>
+      <div class="server-card-content">
+        <h3 class="server-card-title">RAN UNIVERSITY</h3>
+        <span class="server-card-type">◆ EXTERNAL MODULE</span>
+        <div class="server-pricing">
+          <div class="price-wrapper">
+            <span class="price-currency">PHP</span>
+            <span class="price-amount">1000</span>
+            <span class="price-period">/ month</span>
+          </div>
+          <button class="server-buy-btn" onclick="event.stopPropagation(); window.open('https://discord.gg/pwejVgYg3W', '_blank')">GET</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="server-card" onclick="window.open('https://discord.gg/pwejVgYg3W', '_blank')">
+      <div class="server-card-image">
+        <div class="server-card-bg-img" style="background-image: url('https://i.ibb.co/Kxp3wd9z/605121822-1396369952082112-2724754465770988227-n.jpg');"></div>
+        <div class="server-image-overlay"></div>
+        <span class="server-badge badge-available">● AVAILABLE</span>
+      </div>
+      <div class="server-card-content">
+        <h3 class="server-card-title">RAN ONLINE PORTAL</h3>
+        <span class="server-card-type">◆ EXTERNAL MODULE</span>
+        <div class="server-pricing">
+          <div class="price-wrapper">
+            <span class="price-currency">PHP</span>
+            <span class="price-amount">500</span>
+            <span class="price-period">/ month</span>
+          </div>
+          <button class="server-buy-btn" onclick="event.stopPropagation(); window.open('https://discord.gg/pwejVgYg3W', '_blank')">GET</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="server-card" onclick="window.open('https://discord.gg/pwejVgYg3W', '_blank')">
+      <div class="server-card-image">
+        <div class="server-card-bg-img" style="background: linear-gradient(135deg, #0a1a0a, #0d2510);"></div>
+        <div class="server-image-overlay"></div>
+        <span class="server-badge badge-new">★ PRE-ORDER</span>
+      </div>
+      <div class="server-card-content">
+        <h3 class="server-card-title">VALOR RAN EP8</h3>
+        <span class="server-card-type">◆ INTERNAL MODULE</span>
+        <div class="server-pricing">
+          <div class="price-wrapper">
+            <span class="price-currency">PHP</span>
+            <span class="price-amount">1</span>
+            <span class="price-period">/ month</span>
+            <span class="price-old">PHP 1,200</span>
+          </div>
+          <button class="server-buy-btn" onclick="event.stopPropagation(); window.open('https://discord.gg/pwejVgYg3W', '_blank')">PRE</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="server-card" onclick="window.open('https://discord.gg/pwejVgYg3W', '_blank')">
+      <div class="server-card-image">
+        <div class="server-card-bg-img" style="background: linear-gradient(135deg, #1a0a1a, #2a0d2a);"></div>
+        <div class="server-image-overlay"></div>
+        <span class="server-badge badge-pending">◌ PENDING</span>
+      </div>
+      <div class="server-card-content">
+        <h3 class="server-card-title">PHOENIX RAN</h3>
+        <span class="server-card-type">◆ EXTERNAL MODULE</span>
+        <div class="server-pricing">
+          <div class="price-wrapper">
+            <span class="price-currency">PHP</span>
+            <span class="price-amount">1</span>
+            <span class="price-period">/ month</span>
+          </div>
+          <button class="server-buy-btn" onclick="event.stopPropagation(); window.open('https://discord.gg/pwejVgYg3W', '_blank')">NOTIFY</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="server-card" onclick="window.open('https://discord.gg/pwejVgYg3W', '_blank')">
+      <div class="server-card-image">
+        <div class="server-card-bg-img" style="background: linear-gradient(135deg, #1a1500, #2a2200);"></div>
+        <div class="server-image-overlay"></div>
+        <span class="server-badge badge-available">● AVAILABLE</span>
+      </div>
+      <div class="server-card-content">
+        <h3 class="server-card-title">GENESIS RAN</h3>
+        <span class="server-card-type">◆ FULL MODULE</span>
+        <div class="server-pricing">
+          <div class="price-wrapper">
+            <span class="price-currency">PHP</span>
+            <span class="price-amount">1</span>
+            <span class="price-period">/ lifetime</span>
+          </div>
+          <button class="server-buy-btn" onclick="event.stopPropagation(); window.open('https://discord.gg/pwejVgYg3W', '_blank')">GET</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p class="footer-copyright">© 2025 R4N SH1T · ALL RIGHTS RESERVED</p>
+  </footer>
+</div>
+
+<!-- CHAT PAGE -->
+<div id="chatPage" class="chat-page">
+  <div class="chat-header">
+    <span class="chat-eyebrow">✦ ENCRYPTED CHAMBER ✦</span>
+    <h2 class="chat-title">GENERAL CHATS</h2>
+  </div>
+  <div class="chat-container">
+    <div class="chat-messages" id="chatMessages">
+      <div class="message">
+        <div class="message-meta"><span class="message-author">SYSTEM</span><span class="message-time">now</span></div>
+        <div class="message-bubble">Welcome. Keep discussions elite. Use codename.</div>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <div class="chat-input-group">
+        <input type="text" id="usernameInput" class="name-input" placeholder="CODENAME" maxlength="22" value="GHOST">
+        <input type="text" id="messageInput" class="chat-input" placeholder="Type message..." autocomplete="off">
+      </div>
+      <button id="sendBtn" class="chat-send">SEND</button>
+      <button id="clearChatBtn" class="chat-clear">CLEAR</button>
+    </div>
+  </div>
+  <footer style="margin-top: 40px;">
+    <p class="footer-copyright">© 2025 R4N SH1T · ENCRYPTED CHAT</p>
+  </footer>
+</div>
+
+<script>
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  function createParticle() {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 2 + 1;
+    p.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${Math.random() * 100}%;
+      background: #D4AF37;
+      opacity: ${Math.random() * 0.4 + 0.1};
+      animation-duration: ${Math.random() * 20 + 15}s;
+      animation-delay: ${Math.random() * 10}s;
+    `;
+    document.querySelector('.bg-canvas').appendChild(p);
+    setTimeout(() => p.remove(), 30000);
+  }
+  setInterval(createParticle, 800);
+  for (let i = 0; i < 20; i++) createParticle();
+
+  const homePage = document.getElementById('homePage');
+  const serversPage = document.getElementById('serversPage');
+  const chatPageDiv = document.getElementById('chatPage');
+  const navHome = document.getElementById('navHome');
+  const navServers = document.getElementById('navServers');
+  const navChat = document.getElementById('navChat');
+  const homeLink = document.getElementById('homeLink');
+  const vaultBtn = document.getElementById('vaultBtn');
+  const exploreBtn = document.getElementById('exploreBtn');
+  const discordBtn = document.getElementById('discordBtn');
+
+  function showHome() {
+    homePage.style.display = 'block';
+    serversPage.style.display = 'none';
+    chatPageDiv.style.display = 'none';
+    navHome.classList.add('active');
+    navServers.classList.remove('active');
+    navChat.classList.remove('active');
+  }
+
+  function showServers() {
+    homePage.style.display = 'none';
+    serversPage.style.display = 'block';
+    chatPageDiv.style.display = 'none';
+    navHome.classList.remove('active');
+    navServers.classList.add('active');
+    navChat.classList.remove('active');
+  }
+
+  function showChat() {
+    homePage.style.display = 'none';
+    serversPage.style.display = 'none';
+    chatPageDiv.style.display = 'block';
+    navHome.classList.remove('active');
+    navServers.classList.remove('active');
+    navChat.classList.add('active');
+    renderMessages();
+  }
+
+  navHome.addEventListener('click', (e) => { e.preventDefault(); showHome(); window.scrollTo(0, 0); });
+  navServers.addEventListener('click', (e) => { e.preventDefault(); showServers(); window.scrollTo(0, 0); });
+  navChat.addEventListener('click', (e) => { e.preventDefault(); showChat(); window.scrollTo(0, 0); });
+  homeLink.addEventListener('click', () => { showHome(); window.scrollTo(0, 0); });
+  vaultBtn.addEventListener('click', () => { window.open('https://discord.gg/pwejVgYg3W', '_blank'); });
+  exploreBtn.addEventListener('click', () => { showServers(); window.scrollTo(0, 0); });
+  discordBtn.addEventListener('click', () => { window.open('https://discord.gg/pwejVgYg3W', '_blank'); });
+
+  const STORAGE_KEY = 'r4n_chat_messages';
+  let messagesArray = [];
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m] || m));
+  }
+
+  function saveMessages() { localStorage.setItem(STORAGE_KEY, JSON.stringify(messagesArray)); }
+
+  function renderMessages() {
+    const container = document.getElementById('chatMessages');
+    if (!container) return;
+    container.innerHTML = '';
+    if (messagesArray.length === 0) {
+      messagesArray.push({ id: Date.now(), author: 'SYSTEM', text: 'Welcome. Keep discussions elite. Use codename.', timestamp: new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }), own: false });
+      saveMessages();
+    }
+    messagesArray.forEach(msg => {
+      const div = document.createElement('div');
+      div.className = `message ${msg.own ? 'own' : ''}`;
+      div.innerHTML = `<div class="message-meta"><span class="message-author">${escapeHtml(msg.author)}</span><span class="message-time">${msg.timestamp}</span></div><div class="message-bubble">${escapeHtml(msg.text)}</div>`;
+      container.appendChild(div);
+    });
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function addMessage(author, text, isOwn) {
+    if (!text.trim()) return;
+    messagesArray.push({ id: Date.now(), author: author.trim().substring(0, 22), text: text.trim(), timestamp: new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }), own: isOwn });
+    saveMessages();
+    renderMessages();
+  }
+
+  function clearChat() {
+    if (confirm('Clear all messages?')) {
+      messagesArray = [{ id: Date.now(), author: 'SYSTEM', text: 'Chat cleared. Start fresh.', timestamp: new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }), own: false }];
+      saveMessages();
+      renderMessages();
+    }
+  }
+
+  function sendMessage() {
+    const author = document.getElementById('usernameInput').value.trim() || 'ANON';
+    const text = document.getElementById('messageInput').value.trim();
+    if (text) { addMessage(author, text, true); document.getElementById('messageInput').value = ''; }
+  }
+
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored) { try { const p = JSON.parse(stored); if (Array.isArray(p) && p.length) messagesArray = p; } catch(e) {} }
+  if (messagesArray.length === 0) messagesArray = [{ id: Date.now(), author: 'SYSTEM', text: 'Welcome. Keep discussions elite. Use codename.', timestamp: new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }), own: false }];
+  saveMessages();
+  renderMessages();
+
+  document.getElementById('sendBtn')?.addEventListener('click', sendMessage);
+  document.getElementById('clearChatBtn')?.addEventListener('click', clearChat);
+  document.getElementById('messageInput')?.addEventListener('keypress', e => { if (e.key === 'Enter') sendMessage(); });
+</script>
+</body>
+</html>
